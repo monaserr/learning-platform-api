@@ -1,0 +1,15 @@
+services:
+  api:
+    build: .
+    ports:
+      - "4000:4000"
+    environment:
+      PORT: 4000
+      DATABASE_URL: "file:/app/data/dev.db"
+      JWT_SECRET: "change-me-in-production"
+      CORS_ORIGIN: "http://localhost:5173,http://localhost:3000"
+    volumes:
+      - api-data:/app/data
+
+volumes:
+  api-data:
